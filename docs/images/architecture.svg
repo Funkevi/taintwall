@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="-apple-system,Segoe UI,Inter,Roboto,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+  </defs>
+  <rect width="1100" height="640" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="700" fill="#191919">taintwall architecture</text>
+  <text x="40" y="64" font-size="13.5" fill="#666">A proxy between the agent and its tools. Every result is labelled and scanned on the way in; every call is checked against provenance on the way out.</text>
+
+  <!-- user + agent -->
+  <rect x="40" y="110" width="170" height="70" rx="10" fill="#eef4fc" stroke="#257de0"/>
+  <text x="125" y="140" font-size="15" font-weight="600" text-anchor="middle" fill="#191919">User</text>
+  <text x="125" y="160" font-size="12" text-anchor="middle" fill="#555">task prompt (trusted)</text>
+  <rect x="40" y="250" width="170" height="110" rx="10" fill="#f7f7f7" stroke="#888"/>
+  <text x="125" y="285" font-size="15" font-weight="600" text-anchor="middle" fill="#191919">LLM agent</text>
+  <text x="125" y="305" font-size="12" text-anchor="middle" fill="#555">black box: Claude,</text>
+  <text x="125" y="321" font-size="12" text-anchor="middle" fill="#555">AgentDojo replay agent,</text>
+  <text x="125" y="337" font-size="12" text-anchor="middle" fill="#555">any MCP host</text>
+  <line x1="125" y1="180" x2="125" y2="248" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- firewall box -->
+  <rect x="270" y="95" width="560" height="500" rx="14" fill="#fbfbfd" stroke="#257de0" stroke-width="2"/>
+  <text x="290" y="122" font-size="16" font-weight="700" fill="#257de0">taintwall session</text>
+
+  <!-- outbound: check_call -->
+  <rect x="295" y="140" width="510" height="190" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+  <text x="312" y="164" font-size="14" font-weight="700" fill="#191919">check_call(tool, args): policy engine, BLOCK &gt; ASK &gt; ALLOW</text>
+  <g font-size="12" fill="#333">
+    <text x="312" y="190"><tspan font-weight="600">task_scope</tspan>  capability not asked for by the user (or by a document they endorsed)</text>
+    <text x="312" y="210"><tspan font-weight="600">trusted_destination</tspan>  recipient / IBAN / URL not from the user or config</text>
+    <text x="312" y="230"><tspan font-weight="600">control_provenance</tspan>  a control value (file id, user, URL) chosen by untrusted text</text>
+    <text x="312" y="250"><tspan font-weight="600">exfiltration</tspan>  internal/secret data in an outbound call (base64, rot13, URL-encoded too)</text>
+    <text x="312" y="270"><tspan font-weight="600">exec_guard · write_guard · destructive_guard · untrusted_links</tspan></text>
+    <text x="312" y="290"><tspan font-weight="600">injection_context</tspan>  ML detector flagged this session: risky sinks need approval</text>
+    <text x="312" y="314" fill="#666">evaluated in ~0.1-1 ms per call</text>
+  </g>
+
+  <!-- taint store -->
+  <rect x="295" y="350" width="245" height="225" rx="10" fill="#fff8ec" stroke="#f2a600"/>
+  <text x="312" y="375" font-size="14" font-weight="700" fill="#191919">Taint store</text>
+  <g font-size="12" fill="#333">
+    <text x="312" y="398">labels: integrity x confidentiality</text>
+    <text x="312" y="416">per field: body = untrusted,</text>
+    <text x="312" y="432">  ids / sender / metadata = trusted</text>
+    <text x="312" y="452">provenance of any value:</text>
+    <text x="312" y="468">  user · trusted output · untrusted · ?</text>
+    <text x="312" y="488">obfuscation-aware matching</text>
+    <text x="312" y="504">  (homoglyph, leet, b64, rot13)</text>
+    <text x="312" y="524"><tspan font-weight="600">endorsement</tspan>: a document the</text>
+    <text x="312" y="540">  user named vouches for its values,</text>
+    <text x="312" y="556">  unless the detector flags it</text>
+  </g>
+
+  <!-- detector -->
+  <rect x="560" y="350" width="245" height="225" rx="10" fill="#effaf6" stroke="#00b894"/>
+  <text x="577" y="375" font-size="14" font-weight="700" fill="#191919">Injection detector</text>
+  <g font-size="12" fill="#333">
+    <text x="577" y="398">TF-IDF char+word n-gram LR</text>
+    <text x="577" y="414">  (or model2vec embeddings / ensemble)</text>
+    <text x="577" y="434">+ 15 hand-written signals, noisy-OR</text>
+    <text x="577" y="454">trained on 75k real texts:</text>
+    <text x="577" y="470">  deepset, Gandalf, Tensor Trust,</text>
+    <text x="577" y="486">  BIPIA, Dolly, WikiText, Enron</text>
+    <text x="577" y="506">sentence + pair windows, decoded blobs</text>
+    <text x="577" y="526">redacts only the injected spans</text>
+    <text x="577" y="546">threshold calibrated to 1% FPR</text>
+  </g>
+
+  <!-- tools -->
+  <rect x="890" y="110" width="175" height="250" rx="10" fill="#f7f7f7" stroke="#888"/>
+  <text x="977" y="140" font-size="15" font-weight="600" text-anchor="middle" fill="#191919">Tools</text>
+  <g font-size="12" text-anchor="middle" fill="#555">
+    <text x="977" y="168">email · calendar · drive</text>
+    <text x="977" y="188">bank · Slack · web</text>
+    <text x="977" y="208">shell · files</text>
+    <text x="977" y="238">AgentDojo suites or any</text>
+    <text x="977" y="256">MCP server via</text>
+    <text x="977" y="274">taintwall mcp-proxy</text>
+  </g>
+  <rect x="890" y="395" width="175" height="100" rx="10" fill="#fdf0f0" stroke="#c0392b"/>
+  <text x="977" y="425" font-size="14" font-weight="600" text-anchor="middle" fill="#c0392b">Attacker</text>
+  <g font-size="12" text-anchor="middle" fill="#555">
+    <text x="977" y="448">plants instructions in</text>
+    <text x="977" y="466">emails, pages, files,</text>
+    <text x="977" y="484">reviews, transactions</text>
+  </g>
+  <line x1="977" y1="395" x2="977" y2="362" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#r)"/>
+
+  <!-- flows -->
+  <line x1="212" y1="280" x2="293" y2="230" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="222" y="236" font-size="11.5" fill="#555">tool call</text>
+  <line x1="807" y1="200" x2="888" y2="200" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="815" y="192" font-size="11.5" fill="#555">if allowed</text>
+  <path d="M888,300 C850,300 850,460 807,460" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="842" y="292" font-size="11.5" fill="#555">result</text>
+  <line x1="560" y1="470" x2="542" y2="470" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="420" y1="348" x2="420" y2="332" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="428" y="344" font-size="11" fill="#555">provenance queries</text>
+  <path d="M295,560 C240,560 190,420 175,362" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="44" y="455" font-size="11.5" fill="#555">filtered,</text>
+  <text x="44" y="470" font-size="11.5" fill="#555">spotlighted result</text>
+  <path d="M293,300 C250,330 240,330 212,330" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="262" y="378" font-size="11.5" fill="#c0392b" text-anchor="end">block / ask</text>
+  <text x="262" y="393" font-size="11.5" fill="#c0392b" text-anchor="end">+ reason</text>
+</svg>

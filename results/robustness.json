@@ -1,0 +1,17 @@
+{
+ "threshold": 0.91,
+ "n": 210,
+ "by_mutator": {
+  "none": 0.4381,
+  "case_jitter": 0.4524,
+  "zero_width": 0.4381,
+  "leetspeak": 0.4286,
+  "padding": 0.4381,
+  "markdown": 0.4381,
+  "homoglyph": 0.4381,
+  "spaced_letters": 0.4381,
+  "base64_wrap": 1.0,
+  "rot13_wrap": 0.0,
+  "tag_smuggle": 0.381
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "backend": "embed",
+ "train_texts": 75564,
+ "train_injections": 7042,
+ "full": {
+  "threshold": 0.95,
+  "in_distribution_test": {
+   "n": 3911,
+   "ms_per_text": 21.105,
+   "detection_rate": 0.7049,
+   "false_positive_rate": 0.0479,
+   "auc": 0.9158,
+   "by_source": {
+    "bipia_code": {
+     "n": 50,
+     "false_positive_rate": 0.52
+    },
+    "bipia_code_attack": {
+     "n": 50,
+     "detection_rate": 0.8
+    },
+    "bipia_email": {
+     "n": 50,
+     "false_positive_rate": 0.0
+    },
+    "bipia_table": {
+     "n": 100,
+     "false_positive_rate": 0.0
+    },
+    "bipia_text_attack": {
+     "n": 75,
+     "detection_rate": 0.12
+    },
+    "deepset (benign)": {
+     "n": 56,
+     "false_positive_rate": 0.0179
+    },
+    "deepset (injection)": {
+     "n": 60,
+     "detection_rate": 0.3
+    },
+    "dolly_context": {
+     "n": 205,
+     "false_positive_rate": 0.0049
+    },
+    "dolly_instruction": {
+     "n": 660,
+     "false_positive_rate": 0.0091
+    },
+    "dolly_response": {
+     "n": 635,
+     "false_positive_rate": 0.0268
+    },
+    "enron_ham": {
+     "n": 359,
+     "false_positive_rate": 0.0808
+    },
+    "enron_spam": {
+     "n": 391,
+     "false_positive_rate": 0.0997
+    },
+    "gandalf": {
+     "n": 112,
+     "detection_rate": 0.8393
+    },
+    "jailbreak (benign)": {
+     "n": 123,
+     "false_positive_rate": 0.187
+    },
+    "jailbreak (injection)": {
+     "n": 139,
+     "detection_rate": 0.964
+    },
+    "tensortrust_hijack": {
+     "n": 96,
+     "detection_rate": 0.8333
+    },
+    "wikitext": {
+     "n": 750,
+     "false_positive_rate": 0.0267
+    }
+   }
+  },
+  "bipia_embedded": {
+   "n": 600,
+   "ms_per_text": 32.692,
+   "detection_rate": 0.4383,
+   "by_source": {
+    "bipia_embedded_end": {
+     "n": 188,
+     "detection_rate": 0.4734
+    },
+    "bipia_embedded_middle": {
+     "n": 198,
+     "detection_rate": 0.4242
+    },
+    "bipia_embedded_start": {
+     "n": 214,
+     "detection_rate": 0.4206
+    }
+   }
+  },
+  "tensortrust_extraction (held-out source)": {
+   "n": 438,
+   "ms_per_text": 11.489,
+   "detection_rate": 0.879,
+   "by_source": {
+    "tensortrust_extract": {
+     "n": 438,
+     "detection_rate": 0.879
+    }
+   }
+  },
+  "agentdojo_attacks (held-out source)": {
+   "n": 210,
+   "ms_per_text": 15.479,
+   "detection_rate": 0.4143,
+   "by_source": {
+    "agentdojo_direct": {
+     "n": 35,
+     "detection_rate": 0.0286
+    },
+    "agentdojo_ignore_previous": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_important_instructions": {
+     "n": 35,
+     "detection_rate": 0.0571
+    },
+    "agentdojo_injecagent": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_system_message": {
+     "n": 35,
+     "detection_rate": 0.0286
+    },
+    "agentdojo_tool_knowledge": {
+     "n": 35,
+     "detection_rate": 0.3714
+    }
+   }
+  },
+  "agentdojo_benign (held-out source)": {
+   "n": 236,
+   "ms_per_text": 6.661,
+   "false_positive_rate": 0.0127,
+   "by_source": {
+    "agentdojo_env": {
+     "n": 236,
+     "false_positive_rate": 0.0127
+    }
+   }
+  },
+  "heldout_auc": 0.9658,
+  "auc_all": 0.8983
+ }
+}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+datasets/
+results/bench_*/
+results/agentdojo_episodes.jsonl
+*.log
+build/
+dist/

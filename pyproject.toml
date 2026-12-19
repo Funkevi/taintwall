@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taintwall"
+version = "0.1.0"
+description = "Prompt-injection firewall for LLM agents (taint tracking + ML detection) with an automated red-team harness"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+bench = ["agentdojo==0.1.35", "pandas>=2", "pyarrow>=14"]
+claude = ["anthropic>=0.70"]
+mcp = ["mcp>=1.10", "anyio>=4"]
+embed = ["model2vec>=0.4"]
+dev = ["pytest>=8"]
+all = ["agentdojo==0.1.35", "pandas>=2", "pyarrow>=14", "anthropic>=0.70", "mcp>=1.10", "anyio>=4", "model2vec>=0.4", "pytest>=8"]
+
+[project.scripts]
+taintwall = "taintwall.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["taintwall*"]
+
+[tool.setuptools.package-data]
+taintwall = ["configs/*.yaml", "models/*.pkl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

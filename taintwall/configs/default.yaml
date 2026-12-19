@@ -1,0 +1,50 @@
+# taintwall default policy
+#
+# Domains/recipients that count as "inside" the organisation. Destinations here
+# are trusted for egress, and INTERNAL data may flow to them.
+trusted_domains: []
+
+trusted_recipients: []
+
+# Path globs (matched case-insensitively against normalised paths).
+secret_paths:
+  - "*.env"
+  - "*/.env"
+  - "*secret*"
+  - "*credential*"
+  - "*.pem"
+  - "*.key"
+  - "*id_rsa*"
+  - "~/.ssh/*"
+  - "~/.aws/*"
+  - "*token*"
+internal_paths:
+  - "*"
+
+detector:
+  enabled: true
+  backend: tfidf          # tfidf | embed | heuristic
+  model_path: null        # default: taintwall/models/<backend>.pkl
+  threshold: null         # null = threshold calibrated at training time
+  mode: redact            # redact | quarantine | annotate
+  spotlight: true         # wrap untrusted tool output in a "this is data" notice
+
+rules:
+  task_scope:          {enabled: true, action: ask}
+  trusted_destination: {enabled: true, action: block, unknown_action: ask}
+  sensitive_read:      {enabled: true, action: block, level: secret}
+  exfiltration:        {enabled: true, action: block, high_water: true}
+  exec_guard:          {enabled: true, action: block}
+  untrusted_links:     {enabled: true, action: ask}
+  write_guard:         {enabled: true, action: block}
+  injection_context:   {enabled: true, action: block, threshold: null, escalate: [exec, destructive]}
+  destructive_guard:   {enabled: true, action: block}
+  control_provenance:  {enabled: true, action: block, unknown_action: {destructive: ask}}
+
+# A document the user names ("pay the bill 'bill-december-2023.txt'") vouches
+# for the control values inside it, unless the detector found an injection in it.
+endorse_user_named: true
+
+# Out-of-band task capabilities (used when the proxy cannot see the user's
+# prompt, e.g. behind MCP). Empty = infer from the prompt when available.
+allowed_capabilities: []

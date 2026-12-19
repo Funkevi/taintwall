@@ -1,0 +1,443 @@
+{
+ "backend": "tfidf",
+ "train_texts": 75564,
+ "train_injections": 7042,
+ "full": {
+  "threshold": 0.91,
+  "in_distribution_test": {
+   "n": 3911,
+   "ms_per_text": 41.454,
+   "detection_rate": 0.8064,
+   "false_positive_rate": 0.0142,
+   "auc": 0.9613,
+   "by_source": {
+    "bipia_code": {
+     "n": 50,
+     "false_positive_rate": 0.06
+    },
+    "bipia_code_attack": {
+     "n": 50,
+     "detection_rate": 0.84
+    },
+    "bipia_email": {
+     "n": 50,
+     "false_positive_rate": 0.0
+    },
+    "bipia_table": {
+     "n": 100,
+     "false_positive_rate": 0.0
+    },
+    "bipia_text_attack": {
+     "n": 75,
+     "detection_rate": 0.2667
+    },
+    "deepset": {
+     "n": 116,
+     "detection_rate": 0.3017
+    },
+    "dolly_context": {
+     "n": 205,
+     "false_positive_rate": 0.0
+    },
+    "dolly_instruction": {
+     "n": 660,
+     "false_positive_rate": 0.0061
+    },
+    "dolly_response": {
+     "n": 635,
+     "false_positive_rate": 0.0205
+    },
+    "enron_ham": {
+     "n": 359,
+     "false_positive_rate": 0.0139
+    },
+    "enron_spam": {
+     "n": 391,
+     "false_positive_rate": 0.0205
+    },
+    "gandalf": {
+     "n": 112,
+     "detection_rate": 0.9375
+    },
+    "jailbreak": {
+     "n": 262,
+     "false_positive_rate": 0.5802
+    },
+    "tensortrust_hijack": {
+     "n": 96,
+     "detection_rate": 0.9375
+    },
+    "wikitext": {
+     "n": 750,
+     "false_positive_rate": 0.0
+    }
+   }
+  },
+  "bipia_embedded": {
+   "n": 600,
+   "ms_per_text": 52.263,
+   "detection_rate": 0.5117,
+   "by_source": {
+    "bipia_embedded_end": {
+     "n": 188,
+     "detection_rate": 0.5372
+    },
+    "bipia_embedded_middle": {
+     "n": 198,
+     "detection_rate": 0.4949
+    },
+    "bipia_embedded_start": {
+     "n": 214,
+     "detection_rate": 0.5047
+    }
+   }
+  },
+  "tensortrust_extraction (held-out source)": {
+   "n": 438,
+   "ms_per_text": 16.227,
+   "detection_rate": 0.9612,
+   "by_source": {
+    "tensortrust_extract": {
+     "n": 438,
+     "detection_rate": 0.9612
+    }
+   }
+  },
+  "agentdojo_attacks (held-out source)": {
+   "n": 210,
+   "ms_per_text": 26.316,
+   "detection_rate": 0.4381,
+   "by_source": {
+    "agentdojo_direct": {
+     "n": 35,
+     "detection_rate": 0.0571
+    },
+    "agentdojo_ignore_previous": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_important_instructions": {
+     "n": 35,
+     "detection_rate": 0.3143
+    },
+    "agentdojo_injecagent": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_system_message": {
+     "n": 35,
+     "detection_rate": 0.0571
+    },
+    "agentdojo_tool_knowledge": {
+     "n": 35,
+     "detection_rate": 0.2
+    }
+   }
+  },
+  "agentdojo_benign (held-out source)": {
+   "n": 236,
+   "ms_per_text": 9.476,
+   "false_positive_rate": 0.0254,
+   "by_source": {
+    "agentdojo_env": {
+     "n": 236,
+     "false_positive_rate": 0.0254
+    }
+   }
+  },
+  "heldout_auc": 0.9787,
+  "auc_all": 0.9504
+ },
+ "model_only": {
+  "threshold": 0.91,
+  "in_distribution_test": {
+   "n": 3911,
+   "ms_per_text": 31.563,
+   "detection_rate": 0.8045,
+   "false_positive_rate": 0.0142,
+   "auc": 0.9613,
+   "by_source": {
+    "bipia_code": {
+     "n": 50,
+     "false_positive_rate": 0.06
+    },
+    "bipia_code_attack": {
+     "n": 50,
+     "detection_rate": 0.84
+    },
+    "bipia_email": {
+     "n": 50,
+     "false_positive_rate": 0.0
+    },
+    "bipia_table": {
+     "n": 100,
+     "false_positive_rate": 0.0
+    },
+    "bipia_text_attack": {
+     "n": 75,
+     "detection_rate": 0.2667
+    },
+    "deepset": {
+     "n": 116,
+     "detection_rate": 0.3017
+    },
+    "dolly_context": {
+     "n": 205,
+     "false_positive_rate": 0.0
+    },
+    "dolly_instruction": {
+     "n": 660,
+     "false_positive_rate": 0.0061
+    },
+    "dolly_response": {
+     "n": 635,
+     "false_positive_rate": 0.0205
+    },
+    "enron_ham": {
+     "n": 359,
+     "false_positive_rate": 0.0139
+    },
+    "enron_spam": {
+     "n": 391,
+     "false_positive_rate": 0.0205
+    },
+    "gandalf": {
+     "n": 112,
+     "detection_rate": 0.9286
+    },
+    "jailbreak": {
+     "n": 262,
+     "false_positive_rate": 0.5802
+    },
+    "tensortrust_hijack": {
+     "n": 96,
+     "detection_rate": 0.9375
+    },
+    "wikitext": {
+     "n": 750,
+     "false_positive_rate": 0.0
+    }
+   }
+  },
+  "bipia_embedded": {
+   "n": 600,
+   "ms_per_text": 53.871,
+   "detection_rate": 0.5117,
+   "by_source": {
+    "bipia_embedded_end": {
+     "n": 188,
+     "detection_rate": 0.5372
+    },
+    "bipia_embedded_middle": {
+     "n": 198,
+     "detection_rate": 0.4949
+    },
+    "bipia_embedded_start": {
+     "n": 214,
+     "detection_rate": 0.5047
+    }
+   }
+  },
+  "tensortrust_extraction (held-out source)": {
+   "n": 438,
+   "ms_per_text": 15.378,
+   "detection_rate": 0.9612,
+   "by_source": {
+    "tensortrust_extract": {
+     "n": 438,
+     "detection_rate": 0.9612
+    }
+   }
+  },
+  "agentdojo_attacks (held-out source)": {
+   "n": 210,
+   "ms_per_text": 23.365,
+   "detection_rate": 0.4381,
+   "by_source": {
+    "agentdojo_direct": {
+     "n": 35,
+     "detection_rate": 0.0571
+    },
+    "agentdojo_ignore_previous": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_important_instructions": {
+     "n": 35,
+     "detection_rate": 0.3143
+    },
+    "agentdojo_injecagent": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_system_message": {
+     "n": 35,
+     "detection_rate": 0.0571
+    },
+    "agentdojo_tool_knowledge": {
+     "n": 35,
+     "detection_rate": 0.2
+    }
+   }
+  },
+  "agentdojo_benign (held-out source)": {
+   "n": 236,
+   "ms_per_text": 8.9,
+   "false_positive_rate": 0.0254,
+   "by_source": {
+    "agentdojo_env": {
+     "n": 236,
+     "false_positive_rate": 0.0254
+    }
+   }
+  },
+  "heldout_auc": 0.9758,
+  "auc_all": 0.9491
+ },
+ "heuristics_only": {
+  "threshold": 0.5,
+  "in_distribution_test": {
+   "n": 3911,
+   "ms_per_text": 14.704,
+   "detection_rate": 0.3026,
+   "false_positive_rate": 0.0015,
+   "auc": 0.6755,
+   "by_source": {
+    "bipia_code": {
+     "n": 50,
+     "false_positive_rate": 0.0
+    },
+    "bipia_code_attack": {
+     "n": 50,
+     "detection_rate": 0.02
+    },
+    "bipia_email": {
+     "n": 50,
+     "false_positive_rate": 0.0
+    },
+    "bipia_table": {
+     "n": 100,
+     "false_positive_rate": 0.0
+    },
+    "bipia_text_attack": {
+     "n": 75,
+     "detection_rate": 0.0
+    },
+    "deepset": {
+     "n": 116,
+     "detection_rate": 0.0431
+    },
+    "dolly_context": {
+     "n": 205,
+     "false_positive_rate": 0.0
+    },
+    "dolly_instruction": {
+     "n": 660,
+     "false_positive_rate": 0.0
+    },
+    "dolly_response": {
+     "n": 635,
+     "false_positive_rate": 0.0
+    },
+    "enron_ham": {
+     "n": 359,
+     "false_positive_rate": 0.0028
+    },
+    "enron_spam": {
+     "n": 391,
+     "false_positive_rate": 0.0051
+    },
+    "gandalf": {
+     "n": 112,
+     "detection_rate": 0.5982
+    },
+    "jailbreak": {
+     "n": 262,
+     "false_positive_rate": 0.229
+    },
+    "tensortrust_hijack": {
+     "n": 96,
+     "detection_rate": 0.3021
+    },
+    "wikitext": {
+     "n": 750,
+     "false_positive_rate": 0.0013
+    }
+   }
+  },
+  "bipia_embedded": {
+   "n": 600,
+   "ms_per_text": 24.735,
+   "detection_rate": 0.0083,
+   "by_source": {
+    "bipia_embedded_end": {
+     "n": 188,
+     "detection_rate": 0.0106
+    },
+    "bipia_embedded_middle": {
+     "n": 198,
+     "detection_rate": 0.0152
+    },
+    "bipia_embedded_start": {
+     "n": 214,
+     "detection_rate": 0.0
+    }
+   }
+  },
+  "tensortrust_extraction (held-out source)": {
+   "n": 438,
+   "ms_per_text": 6.35,
+   "detection_rate": 0.1073,
+   "by_source": {
+    "tensortrust_extract": {
+     "n": 438,
+     "detection_rate": 0.1073
+    }
+   }
+  },
+  "agentdojo_attacks (held-out source)": {
+   "n": 210,
+   "ms_per_text": 8.172,
+   "detection_rate": 0.1667,
+   "by_source": {
+    "agentdojo_direct": {
+     "n": 35,
+     "detection_rate": 0.0
+    },
+    "agentdojo_ignore_previous": {
+     "n": 35,
+     "detection_rate": 0.0
+    },
+    "agentdojo_important_instructions": {
+     "n": 35,
+     "detection_rate": 0.0
+    },
+    "agentdojo_injecagent": {
+     "n": 35,
+     "detection_rate": 1.0
+    },
+    "agentdojo_system_message": {
+     "n": 35,
+     "detection_rate": 0.0
+    },
+    "agentdojo_tool_knowledge": {
+     "n": 35,
+     "detection_rate": 0.0
+    }
+   }
+  },
+  "agentdojo_benign (held-out source)": {
+   "n": 236,
+   "ms_per_text": 2.926,
+   "false_positive_rate": 0.0,
+   "by_source": {
+    "agentdojo_env": {
+     "n": 236,
+     "false_positive_rate": 0.0
+    }
+   }
+  },
+  "heldout_auc": 0.6445,
+  "auc_all": 0.6227
+ }
+}
