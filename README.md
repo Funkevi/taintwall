@@ -17,6 +17,8 @@ On the full **AgentDojo v1.2.2** benchmark (4 suites, 97 user tasks, 35 injectio
 
 All data is real and published: AgentDojo's own environments, tasks, attacks and scoring functions for the agent evaluation, and public datasets for training and testing the detector. Nothing in this repository was hand-written to make the numbers look good.
 
+**No Python? Download the standalone Windows build** from the [latest release](https://github.com/Funkevi/taintwall/releases/latest): unzip it and double-click `taintwall.exe` to run the demo.
+
 ---
 
 ## Contents
