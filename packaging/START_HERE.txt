@@ -1,0 +1,35 @@
+taintwall - prompt-injection firewall for AI agents
+===================================================
+
+QUICK START
+  Double-click taintwall.exe. It runs the demo: three real AgentDojo attacks,
+  each tried with no defence, the ML detector only, taint tracking only, and
+  full taintwall, showing what was blocked and why.
+
+FROM A TERMINAL (PowerShell or cmd, in this folder)
+  .\taintwall.exe demo --html demo.html      demo, plus a web-page version
+  .\taintwall.exe scan some_file.txt         check a document for injected instructions
+  .\taintwall.exe bench --suites banking --limit 3 --out my_results
+                                              run part of the AgentDojo benchmark
+  .\taintwall.exe report my_results           turn results into report.md / report.html
+  .\taintwall.exe adaptive --per-suite 2      run the evolving red-team attacker
+  .\taintwall.exe mcp-proxy --config proxy.yaml
+                                              put the firewall in front of MCP tool servers
+  .\taintwall.exe --help                      every command
+  .\taintwall.exe <command> --help            options for one command
+
+  Retraining the detector needs the public datasets first:
+  .\taintwall.exe fetch-data  (about 80 MB, saved to .\datasets or %TAINTWALL_DATA%)
+
+  Running the benchmark with a real Claude model (billed to your Anthropic
+  account) needs credentials: sign in with `ant auth login` or set
+  ANTHROPIC_API_KEY, then add:  --agent claude --yes
+
+KEEP THE FOLDER TOGETHER
+  taintwall.exe needs the _internal folder next to it. Move or copy the whole
+  folder, not the exe alone. No Python installation is needed.
+
+MORE
+  PROJECT_DETAILS.md   how everything works, results, limitations
+  README.md            project overview
+  Source code: https://github.com/Funkevi/taintwall   (MIT licence, see LICENSE)

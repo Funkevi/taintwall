@@ -11,6 +11,7 @@ Reads (whichever exist):
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -61,8 +62,11 @@ def _load(p: Path) -> Any:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def write_report(results_dir: str = "results", images_dir: str = "docs/images") -> list[str]:
-    rd, img = Path(results_dir), Path(images_dir)
+def write_report(results_dir: str = "results", images_dir: str | None = None) -> list[str]:
+    rd = Path(results_dir)
+    # inside the repository the charts go to docs/images (used by the README);
+    # anywhere else they go next to the report
+    img = Path(images_dir) if images_dir else (Path("docs/images") if Path("docs/images").is_dir() and Path("taintwall").is_dir() else rd / "images")
     img.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
     bench = merge_bench(rd)
@@ -176,7 +180,8 @@ def write_report(results_dir: str = "results", images_dir: str = "docs/images") 
     report_md = rd / "report.md"
     report_md.write_text("\n".join(md), encoding="utf-8")
     written.append(str(report_md))
-    body = "".join(f"<p><img src='../{img.as_posix()}/{f}' style='max-width:100%'></p>" for f in figs)
+    rel = Path(os.path.relpath(img.resolve(), rd.resolve())).as_posix()
+    body = "".join(f"<p><img src='{rel}/{f}' style='max-width:100%'></p>" for f in figs)
     html = _md_to_html("\n".join(md))
     (rd / "report.html").write_text(
         "<!doctype html><meta charset='utf-8'><title>taintwall report</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:1000px;margin:30px auto;color:#191919}"

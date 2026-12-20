@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -199,6 +200,8 @@ def run_demo(html_out: str | None = None, color: bool = True, results_dir: str =
     results = [(sc, _run(sc, det)) for sc in SCENARIOS]
     summary = None
     sp = Path(results_dir) / "agentdojo_summary.json"
+    if not sp.exists() and getattr(sys, "frozen", False):
+        sp = Path(getattr(sys, "_MEIPASS", "")) / "results" / "agentdojo_summary.json"  # bundled copy in the exe
     if sp.exists():
         summary = json.loads(sp.read_text(encoding="utf-8"))["summary"]
     text = _text(results, summary, color)

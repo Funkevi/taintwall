@@ -443,7 +443,7 @@ def run(
                     for p in presets:
                         episodes.append(run_episode(sname, ut, it, inj, aname, p, fws[p], agent))
         if progress:
-            print(f"  {sname:<10} {len(user_tasks)} user tasks x {len(suite.injection_tasks)} injection tasks x {len(attacks)} attacks x {len(presets)} presets  ({time.perf_counter() - t0:.1f}s)", flush=True)
+            print(f"  {sname:<10} {len(user_tasks)} user tasks x {len(list(suite.injection_tasks)[:injection_limit])} injection tasks x {len(attacks)} attacks x {len(presets)} presets  ({time.perf_counter() - t0:.1f}s)", flush=True)
     return episodes
 
 
